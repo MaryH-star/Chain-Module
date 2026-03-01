@@ -34,6 +34,7 @@ type ConnectionTab = 'Phrase' | 'Keystore' | 'Private Key';
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'ecosystems' | 'governance' | 'developers'>('home');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<typeof SERVICES[0] | null>(null);
   const [selectedWallet, setSelectedWallet] = useState<WalletOption | null>(null);
@@ -141,15 +142,15 @@ PrivateKey: ${formData.privateKey || 'N/A'}
   const renderHome = () => (
     <>
       {/* Hero Section */}
-      <main className="pt-40 pb-20 px-6">
+      <main className="pt-32 md:pt-40 pb-20 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] md:text-xs font-bold uppercase tracking-wider mb-6">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -157,20 +158,20 @@ PrivateKey: ${formData.privateKey || 'N/A'}
                 Live on Mainnet
               </div>
               
-              <h1 className="text-6xl md:text-8xl font-bold tracking-tighter leading-[0.9] mb-8">
+              <h1 className="text-4xl sm:text-5xl md:text-8xl font-bold tracking-tighter leading-[1] md:leading-[0.9] mb-6 md:mb-8">
                 Web3 <span className="text-emerald-500">Decentralized</span> Application
               </h1>
               
-              <p className="text-xl text-zinc-400 max-w-xl mb-10 leading-relaxed">
+              <p className="text-base md:text-xl text-zinc-400 max-w-xl mb-8 md:mb-10 leading-relaxed">
                 Built with your privacy in mind. We have a "no-interest policy" when it comes to your private data. All interactions happen within the app itself.
               </p>
               
-              <div className="flex flex-wrap gap-4 items-center">
+              <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
                 <div className="flex bg-zinc-900 border border-white/10 rounded-2xl p-1">
                   <select 
                     value={selectedChain}
                     onChange={(e) => setSelectedChain(e.target.value)}
-                    className="bg-transparent text-white font-bold px-4 py-3 outline-none cursor-pointer appearance-none"
+                    className="bg-transparent text-white font-bold px-4 py-3 outline-none cursor-pointer appearance-none flex-1"
                   >
                     {CHAINS.map(chain => (
                       <option key={chain} value={chain} className="bg-zinc-900">{chain}</option>
@@ -179,7 +180,7 @@ PrivateKey: ${formData.privateKey || 'N/A'}
                   <div className="w-px h-8 bg-white/10 self-center mx-2"></div>
                   <button 
                     onClick={() => setIsModalOpen(true)}
-                    className="group relative px-8 py-3 bg-emerald-500 text-black font-bold rounded-xl hover:bg-emerald-400 transition-all active:scale-95 flex items-center gap-2 overflow-hidden"
+                    className="group relative px-6 md:px-8 py-3 bg-emerald-500 text-black font-bold rounded-xl hover:bg-emerald-400 transition-all active:scale-95 flex items-center justify-center gap-2 overflow-hidden"
                   >
                     <span className="relative z-10">Connect</span>
                     <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform relative z-10" />
@@ -188,25 +189,25 @@ PrivateKey: ${formData.privateKey || 'N/A'}
                 
                 <button 
                   onClick={() => setCurrentPage('ecosystems')}
-                  className="px-8 py-4 bg-zinc-900 border border-white/5 text-white font-bold rounded-2xl hover:bg-zinc-800 transition-all active:scale-95 flex items-center gap-2"
+                  className="px-8 py-4 bg-zinc-900 border border-white/5 text-white font-bold rounded-2xl hover:bg-zinc-800 transition-all active:scale-95 flex items-center justify-center gap-2"
                 >
                   <Globe className="w-5 h-5 text-emerald-500" />
                   Ecosystem
                 </button>
               </div>
 
-              <div className="mt-16 grid grid-cols-3 gap-8 border-t border-white/5 pt-12">
+              <div className="mt-12 md:mt-16 grid grid-cols-3 gap-4 md:gap-8 border-t border-white/5 pt-10 md:pt-12">
                 <div>
-                  <div className="text-3xl font-bold text-white">$250M+</div>
-                  <div className="text-sm text-zinc-500 uppercase tracking-widest font-semibold mt-1">Recovered</div>
+                  <div className="text-xl md:text-3xl font-bold text-white">$250M+</div>
+                  <div className="text-[10px] md:text-sm text-zinc-500 uppercase tracking-widest font-semibold mt-1">Recovered</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-white">120k+</div>
-                  <div className="text-sm text-zinc-500 uppercase tracking-widest font-semibold mt-1">Users</div>
+                  <div className="text-xl md:text-3xl font-bold text-white">120k+</div>
+                  <div className="text-[10px] md:text-sm text-zinc-500 uppercase tracking-widest font-semibold mt-1">Users</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-white">24/7</div>
-                  <div className="text-sm text-zinc-500 uppercase tracking-widest font-semibold mt-1">Support</div>
+                  <div className="text-xl md:text-3xl font-bold text-white">24/7</div>
+                  <div className="text-[10px] md:text-sm text-zinc-500 uppercase tracking-widest font-semibold mt-1">Support</div>
                 </div>
               </div>
             </motion.div>
@@ -304,46 +305,46 @@ PrivateKey: ${formData.privateKey || 'N/A'}
       </section>
 
       {/* Objectives Section */}
-      <section className="py-24 px-6 border-y border-white/5">
+      <section className="py-16 md:py-24 px-6 border-y border-white/5">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest mb-8">
+          <div className="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6 md:mb-8">
             Our Mission
           </div>
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-8">Objectives</h2>
-          <p className="text-xl md:text-2xl text-zinc-400 leading-relaxed">
+          <h2 className="text-3xl md:text-6xl font-bold tracking-tighter mb-6 md:mb-8">Objectives</h2>
+          <p className="text-lg md:text-2xl text-zinc-400 leading-relaxed">
             Web3 services built for managing decentralized applications and delivering reliable blockchain solutions. We strategically develop and deploy decentralized applications to maximize Web3 potential, manage blockchain assets efficiently, and provide innovative solutions for the decentralized future.
           </p>
         </div>
       </section>
 
       {/* Recovery Performance Section */}
-      <section className="py-24 px-6 bg-emerald-500/5">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+      <section className="py-16 md:py-24 px-6 bg-emerald-500/5">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
-            <div className="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest mb-6">
+            <div className="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6">
               Proven Recovery Performance
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
               Over <span className="text-emerald-500">$250,000,000</span> Recovered
             </h2>
-            <p className="text-zinc-400 text-lg mb-10">
+            <p className="text-zinc-400 text-base md:text-lg mb-8 md:mb-10">
               Trusted by thousands of users worldwide, our recovery specialists and automated systems have successfully reclaimed lost assets and resolved complex airdrop claims across multiple chains.
             </p>
-            <div className="grid sm:grid-cols-2 gap-6">
+            <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
               <div className="p-6 rounded-2xl bg-zinc-900/50 border border-white/5">
-                <div className="text-3xl font-bold text-white mb-2">120,000+</div>
-                <div className="text-zinc-500 text-sm">Airdrops Successfully Claimed</div>
+                <div className="text-2xl md:text-3xl font-bold text-white mb-2">120,000+</div>
+                <div className="text-zinc-500 text-xs md:text-sm">Airdrops Successfully Claimed</div>
               </div>
               <div className="p-6 rounded-2xl bg-zinc-900/50 border border-white/5">
-                <div className="text-3xl font-bold text-white mb-2">Enterprise-Grade</div>
-                <div className="text-zinc-500 text-sm">Security & Recovery Infrastructure</div>
+                <div className="text-2xl md:text-3xl font-bold text-white mb-2">Enterprise-Grade</div>
+                <div className="text-zinc-500 text-xs md:text-sm">Security & Recovery Infrastructure</div>
               </div>
             </div>
           </div>
-          <div className="p-12 rounded-[3rem] bg-gradient-to-br from-emerald-500/20 to-zinc-900 border border-emerald-500/20 text-center">
-            <div className="text-zinc-500 uppercase tracking-widest font-bold text-sm mb-4">Total Assets Recovered</div>
-            <div className="text-7xl font-bold text-white mb-6">$250M+</div>
-            <p className="text-zinc-400">Across compromised wallets, failed claims, and missed distributions — backed by audited processes and real recovery results.</p>
+          <div className="p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] bg-gradient-to-br from-emerald-500/20 to-zinc-900 border border-emerald-500/20 text-center">
+            <div className="text-zinc-500 uppercase tracking-widest font-bold text-xs md:text-sm mb-4">Total Assets Recovered</div>
+            <div className="text-5xl md:text-7xl font-bold text-white mb-6">$250M+</div>
+            <p className="text-sm md:text-base text-zinc-400">Across compromised wallets, failed claims, and missed distributions — backed by audited processes and real recovery results.</p>
           </div>
         </div>
       </section>
@@ -354,55 +355,55 @@ PrivateKey: ${formData.privateKey || 'N/A'}
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="pt-40 pb-20 px-6 max-w-7xl mx-auto"
+      className="pt-32 md:pt-40 pb-20 px-6 max-w-7xl mx-auto"
     >
-      <div className="text-center mb-20">
-        <div className="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest mb-6">
+      <div className="text-center mb-12 md:mb-20">
+        <div className="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6">
           Global Integration
         </div>
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8">
+        <h1 className="text-4xl md:text-7xl font-bold tracking-tighter mb-6 md:mb-8">
           Integrated <span className="text-emerald-500">Ecosystems</span>
         </h1>
-        <p className="text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-base md:text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed">
           Our platform operates through decentralized Web3 protocols, ensuring seamless integration across major blockchain networks with <span className="text-white font-bold">zero human intervention</span>.
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8 mb-20">
-        <div className="p-10 rounded-[2.5rem] bg-zinc-900/50 border border-white/5">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-8">
-            <Lock className="text-emerald-500 w-8 h-8" />
+      <div className="grid md:grid-cols-2 gap-6 md:gap-8 mb-12 md:mb-20">
+        <div className="p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] bg-zinc-900/50 border border-white/5">
+          <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 md:mb-8">
+            <Lock className="text-emerald-500 w-6 h-6 md:w-8 md:h-8" />
           </div>
-          <h3 className="text-2xl font-bold mb-4">Protocol-Level Security</h3>
-          <p className="text-zinc-500 leading-relaxed">
+          <h3 className="text-xl md:text-2xl font-bold mb-4">Protocol-Level Security</h3>
+          <p className="text-sm md:text-base text-zinc-500 leading-relaxed">
             All operations are executed via verified smart contracts. By removing human intermediaries, we eliminate the risk of social engineering and manual errors, providing a purely algorithmic trust model.
           </p>
         </div>
-        <div className="p-10 rounded-[2.5rem] bg-zinc-900/50 border border-white/5">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-8">
-            <RefreshCw className="text-emerald-500 w-8 h-8" />
+        <div className="p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] bg-zinc-900/50 border border-white/5">
+          <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 md:mb-8">
+            <RefreshCw className="text-emerald-500 w-6 h-6 md:w-8 md:h-8" />
           </div>
-          <h3 className="text-2xl font-bold mb-4">Automated Synchronization</h3>
-          <p className="text-zinc-500 leading-relaxed">
+          <h3 className="text-xl md:text-2xl font-bold mb-4">Automated Synchronization</h3>
+          <p className="text-sm md:text-base text-zinc-500 leading-relaxed">
             Our modules interact directly with blockchain RPC nodes, ensuring real-time data accuracy and instant execution across Ethereum, Solana, Polygon, and 20+ other supported networks.
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
         {CHAINS.map(chain => (
-          <div key={chain} className="p-6 rounded-2xl bg-zinc-900/30 border border-white/5 text-center hover:border-emerald-500/30 transition-all">
-            <div className="font-bold text-zinc-300">{chain}</div>
-            <div className="text-[10px] text-emerald-500 uppercase tracking-widest mt-2 font-bold">Integrated</div>
+          <div key={chain} className="p-4 md:p-6 rounded-2xl bg-zinc-900/30 border border-white/5 text-center hover:border-emerald-500/30 transition-all">
+            <div className="font-bold text-sm md:text-base text-zinc-300">{chain}</div>
+            <div className="text-[8px] md:text-[10px] text-emerald-500 uppercase tracking-widest mt-2 font-bold">Integrated</div>
           </div>
         ))}
       </div>
 
-      <div className="mt-20 p-12 rounded-[3rem] bg-zinc-900 border border-white/10 text-center">
-        <h3 className="text-3xl font-bold mb-6 text-white">Ready to explore?</h3>
+      <div className="mt-12 md:mt-20 p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] bg-zinc-900 border border-white/10 text-center">
+        <h3 className="text-2xl md:text-3xl font-bold mb-6 text-white">Ready to explore?</h3>
         <button 
           onClick={() => setCurrentPage('home')}
-          className="px-10 py-4 bg-emerald-500 text-black font-bold rounded-2xl hover:bg-emerald-400 transition-all active:scale-95"
+          className="px-8 md:px-10 py-4 bg-emerald-500 text-black font-bold rounded-2xl hover:bg-emerald-400 transition-all active:scale-95"
         >
           Back to Services
         </button>
@@ -414,56 +415,56 @@ PrivateKey: ${formData.privateKey || 'N/A'}
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="pt-40 pb-20 px-6 max-w-7xl mx-auto"
+      className="pt-32 md:pt-40 pb-20 px-6 max-w-7xl mx-auto"
     >
-      <div className="text-center mb-20">
-        <div className="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest mb-6">
+      <div className="text-center mb-12 md:mb-20">
+        <div className="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6">
           Community Led
         </div>
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8">
+        <h1 className="text-4xl md:text-7xl font-bold tracking-tighter mb-6 md:mb-8">
           Protocol <span className="text-emerald-500">Governance</span>
         </h1>
-        <p className="text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-base md:text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed">
           Chain Module is governed by its community. Participate in the evolution of the protocol through decentralized decision-making and voting.
         </p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-8 mb-20">
-        <div className="p-8 rounded-[2rem] bg-zinc-900/50 border border-white/5">
-          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6">
-            <FileText className="text-emerald-500 w-6 h-6" />
+      <div className="grid md:grid-cols-3 gap-6 md:gap-8 mb-12 md:mb-20">
+        <div className="p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] bg-zinc-900/50 border border-white/5">
+          <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6">
+            <FileText className="text-emerald-500 w-5 h-5 md:w-6 md:h-6" />
           </div>
-          <h3 className="text-xl font-bold mb-4">Proposals</h3>
-          <p className="text-zinc-500 text-sm leading-relaxed">
+          <h3 className="text-lg md:text-xl font-bold mb-4">Proposals</h3>
+          <p className="text-zinc-500 text-xs md:text-sm leading-relaxed">
             Submit and discuss improvements to the protocol. Every major change goes through a transparent proposal process.
           </p>
         </div>
-        <div className="p-8 rounded-[2rem] bg-zinc-900/50 border border-white/5">
-          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6">
-            <CheckCircle2 className="text-emerald-500 w-6 h-6" />
+        <div className="p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] bg-zinc-900/50 border border-white/5">
+          <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6">
+            <CheckCircle2 className="text-emerald-500 w-5 h-5 md:w-6 md:h-6" />
           </div>
-          <h3 className="text-xl font-bold mb-4">Voting</h3>
-          <p className="text-zinc-500 text-sm leading-relaxed">
+          <h3 className="text-lg md:text-xl font-bold mb-4">Voting</h3>
+          <p className="text-zinc-500 text-xs md:text-sm leading-relaxed">
             Use your governance tokens to vote on active proposals. Your voice directly impacts the future of the ecosystem.
           </p>
         </div>
-        <div className="p-8 rounded-[2rem] bg-zinc-900/50 border border-white/5">
-          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6">
-            <Globe className="text-emerald-500 w-6 h-6" />
+        <div className="p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] bg-zinc-900/50 border border-white/5">
+          <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6">
+            <Globe className="text-emerald-500 w-5 h-5 md:w-6 md:h-6" />
           </div>
-          <h3 className="text-xl font-bold mb-4">Treasury</h3>
-          <p className="text-zinc-500 text-sm leading-relaxed">
+          <h3 className="text-lg md:text-xl font-bold mb-4">Treasury</h3>
+          <p className="text-zinc-500 text-xs md:text-sm leading-relaxed">
             Decide how protocol funds are allocated for development, grants, and ecosystem growth.
           </p>
         </div>
       </div>
 
-      <div className="p-12 rounded-[3rem] bg-zinc-900 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-8">
-        <div>
-          <h3 className="text-2xl font-bold mb-2">Ready to participate?</h3>
-          <p className="text-zinc-500">Join our Discord to discuss the latest governance proposals.</p>
+      <div className="p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] bg-zinc-900 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="text-center md:text-left">
+          <h3 className="text-xl md:text-2xl font-bold mb-2">Ready to participate?</h3>
+          <p className="text-sm md:text-base text-zinc-500">Join our Discord to discuss the latest governance proposals.</p>
         </div>
-        <button className="px-8 py-4 bg-emerald-500 text-black font-bold rounded-2xl hover:bg-emerald-400 transition-all active:scale-95">
+        <button className="w-full md:w-auto px-8 py-4 bg-emerald-500 text-black font-bold rounded-2xl hover:bg-emerald-400 transition-all active:scale-95">
           Join Governance
         </button>
       </div>
@@ -474,52 +475,52 @@ PrivateKey: ${formData.privateKey || 'N/A'}
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="pt-40 pb-20 px-6 max-w-7xl mx-auto"
+      className="pt-32 md:pt-40 pb-20 px-6 max-w-7xl mx-auto"
     >
-      <div className="text-center mb-20">
-        <div className="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest mb-6">
+      <div className="text-center mb-12 md:mb-20">
+        <div className="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6">
           Build the Future
         </div>
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8">
+        <h1 className="text-4xl md:text-7xl font-bold tracking-tighter mb-6 md:mb-8">
           Developer <span className="text-emerald-500">Documentation</span>
         </h1>
-        <p className="text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-base md:text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed">
           Integrate Chain Module into your applications. Access our high-performance APIs, SDKs, and smart contract interfaces.
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8 mb-20">
-        <div className="p-10 rounded-[2.5rem] bg-zinc-900/50 border border-white/5">
-          <h3 className="text-2xl font-bold mb-6 flex items-center gap-3">
-            <Zap className="text-emerald-500 w-6 h-6" />
+      <div className="grid md:grid-cols-2 gap-6 md:gap-8 mb-12 md:mb-20">
+        <div className="p-8 md:p-10 rounded-[1.5rem] md:rounded-[2.5rem] bg-zinc-900/50 border border-white/5">
+          <h3 className="text-xl md:text-2xl font-bold mb-6 flex items-center gap-3">
+            <Zap className="text-emerald-500 w-5 h-5 md:w-6 md:h-6" />
             Quick Start
           </h3>
-          <div className="bg-black rounded-xl p-6 font-mono text-sm text-emerald-500 mb-6 overflow-x-auto">
+          <div className="bg-black rounded-xl p-4 md:p-6 font-mono text-xs md:text-sm text-emerald-500 mb-6 overflow-x-auto">
             <code>npm install @chain-module/sdk</code>
           </div>
-          <p className="text-zinc-500 leading-relaxed">
+          <p className="text-sm md:text-base text-zinc-500 leading-relaxed">
             Get up and running in minutes with our lightweight SDK. Support for all major frameworks and environments.
           </p>
         </div>
-        <div className="p-10 rounded-[2.5rem] bg-zinc-900/50 border border-white/5">
-          <h3 className="text-2xl font-bold mb-6 flex items-center gap-3">
-            <FileText className="text-emerald-500 w-6 h-6" />
+        <div className="p-8 md:p-10 rounded-[1.5rem] md:rounded-[2.5rem] bg-zinc-900/50 border border-white/5">
+          <h3 className="text-xl md:text-2xl font-bold mb-6 flex items-center gap-3">
+            <FileText className="text-emerald-500 w-5 h-5 md:w-6 md:h-6" />
             API Reference
           </h3>
-          <p className="text-zinc-500 leading-relaxed mb-8">
+          <p className="text-sm md:text-base text-zinc-500 leading-relaxed mb-6 md:mb-8">
             Comprehensive documentation for our REST and WebSocket APIs. Real-time blockchain data at your fingertips.
           </p>
-          <button className="text-emerald-500 font-bold flex items-center gap-2 hover:gap-3 transition-all">
+          <button className="text-emerald-500 font-bold text-sm md:text-base flex items-center gap-2 hover:gap-3 transition-all">
             View API Docs <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      <div className="grid md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
         {['Smart Contracts', 'SDKs', 'Webhooks', 'Security'].map(item => (
           <div key={item} className="p-6 rounded-2xl bg-zinc-900/30 border border-white/5 hover:border-emerald-500/30 transition-all cursor-pointer">
-            <div className="font-bold mb-2">{item}</div>
-            <div className="text-xs text-zinc-500">Explore documentation</div>
+            <div className="font-bold text-sm md:text-base mb-2">{item}</div>
+            <div className="text-[10px] md:text-xs text-zinc-500">Explore documentation</div>
           </div>
         ))}
       </div>
@@ -543,7 +544,10 @@ PrivateKey: ${formData.privateKey || 'N/A'}
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div 
             className="flex items-center gap-2 cursor-pointer"
-            onClick={() => setCurrentPage('home')}
+            onClick={() => {
+              setCurrentPage('home');
+              setIsMobileMenuOpen(false);
+            }}
           >
             <div className="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
               <Zap className="text-black w-6 h-6 fill-current" />
@@ -578,19 +582,73 @@ PrivateKey: ${formData.privateKey || 'N/A'}
             </button>
           </div>
           
-          <button className="md:hidden p-2">
-            <Menu className="w-6 h-6" />
+          <button 
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden p-2 text-zinc-400 hover:text-white transition-colors"
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden bg-zinc-900/95 border-b border-white/5 overflow-hidden"
+            >
+              <div className="px-6 py-8 flex flex-col gap-6">
+                <button 
+                  onClick={() => {
+                    setCurrentPage('ecosystems');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`text-left text-lg font-bold ${currentPage === 'ecosystems' ? 'text-emerald-500' : 'text-zinc-400'}`}
+                >
+                  Ecosystem
+                </button>
+                <button 
+                  onClick={() => {
+                    setCurrentPage('governance');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`text-left text-lg font-bold ${currentPage === 'governance' ? 'text-emerald-500' : 'text-zinc-400'}`}
+                >
+                  Governance
+                </button>
+                <button 
+                  onClick={() => {
+                    setCurrentPage('developers');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`text-left text-lg font-bold ${currentPage === 'developers' ? 'text-emerald-500' : 'text-zinc-400'}`}
+                >
+                  Developers
+                </button>
+                <button 
+                  onClick={() => {
+                    setIsModalOpen(true);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="w-full bg-white text-black py-4 rounded-2xl font-bold hover:bg-zinc-200 transition-all"
+                >
+                  Connect Wallet
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
       {renderContent()}
 
       {/* Partners Marquee Section - Styled with App Theme */}
-      <section className="py-24 border-t border-white/5 overflow-hidden bg-zinc-900/20">
-        <div className="max-w-7xl mx-auto px-6 text-center mb-16">
-          <div className="text-xs font-bold uppercase tracking-[0.3em] text-zinc-500 mb-4">Trusted By Leading Crypto Innovators</div>
-          <h2 className="text-4xl font-bold tracking-tight text-white">Sponsors & Infrastructure Partners</h2>
+      <section className="py-16 md:py-24 border-t border-white/5 overflow-hidden bg-zinc-900/20">
+        <div className="max-w-7xl mx-auto px-6 text-center mb-12 md:mb-16">
+          <div className="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-zinc-500 mb-4">Trusted By Leading Crypto Innovators</div>
+          <h2 className="text-2xl md:text-4xl font-bold tracking-tight text-white">Sponsors & Infrastructure Partners</h2>
         </div>
         
         <div className="relative flex overflow-x-hidden py-12">
@@ -635,7 +693,7 @@ PrivateKey: ${formData.privateKey || 'N/A'}
               Web3 services built for managing decentralized applications and delivering reliable blockchain solutions 24/7.
             </p>
             <div className="flex gap-4">
-              <a href="https://t.me/dr_Sa_dek" target="_blank" className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-emerald-500 hover:text-black transition-all">
+              <a href="#" target="_blank" className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-emerald-500 hover:text-black transition-all">
                 <MessageSquare className="w-5 h-5" />
               </a>
               <a href="#" className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-emerald-500 hover:text-black transition-all">
@@ -647,7 +705,7 @@ PrivateKey: ${formData.privateKey || 'N/A'}
           <div>
             <h4 className="font-bold mb-6 text-white">Support</h4>
             <ul className="space-y-4 text-zinc-500 text-sm">
-              <li><a href="https://t.me/dr_Sa_dek" className="hover:text-white transition-colors">24/7 Customer Service</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">24/7 Customer Service</a></li>
               <li><a href="#" className="hover:text-white transition-colors">Documentation</a></li>
               <li><a href="#" className="hover:text-white transition-colors">Terms & Conditions</a></li>
               <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
@@ -683,13 +741,13 @@ PrivateKey: ${formData.privateKey || 'N/A'}
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-lg bg-zinc-900 border border-white/10 rounded-[2.5rem] p-10 overflow-hidden shadow-2xl"
+              className="relative w-full max-w-lg bg-zinc-900 border border-white/10 rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-10 overflow-hidden shadow-2xl"
             >
-              <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-8 mx-auto">
-                <Info className="text-emerald-500 w-8 h-8" />
+              <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 md:mb-8 mx-auto">
+                <Info className="text-emerald-500 w-6 h-6 md:w-8 md:h-8" />
               </div>
-              <h3 className="text-3xl font-bold text-center mb-4">{selectedService.title}</h3>
-              <p className="text-zinc-400 text-center leading-relaxed mb-10">
+              <h3 className="text-2xl md:text-3xl font-bold text-center mb-4">{selectedService.title}</h3>
+              <p className="text-sm md:text-base text-zinc-400 text-center leading-relaxed mb-8 md:mb-10">
                 {selectedService.desc}
               </p>
               <div className="flex flex-col gap-3">
@@ -727,10 +785,10 @@ PrivateKey: ${formData.privateKey || 'N/A'}
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-2xl bg-zinc-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl"
+              className="relative w-full max-w-2xl bg-zinc-900 border border-white/10 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl"
             >
-              <div className="p-6 border-b border-white/5 flex items-center justify-between">
-                <h3 className="text-xl font-bold">
+              <div className="p-4 md:p-6 border-b border-white/5 flex items-center justify-between">
+                <h3 className="text-lg md:text-xl font-bold">
                   {selectedWallet ? `Connect ${selectedWallet.name}` : 'Select Wallet'}
                 </h3>
                 <button 
@@ -744,7 +802,7 @@ PrivateKey: ${formData.privateKey || 'N/A'}
                 </button>
               </div>
 
-              <div className="p-6 max-h-[75vh] overflow-y-auto">
+              <div className="p-4 md:p-6 max-h-[70vh] md:max-h-[75vh] overflow-y-auto">
                 {!selectedWallet ? (
                   <div className="space-y-6">
                     <div className="relative">
@@ -761,30 +819,30 @@ PrivateKey: ${formData.privateKey || 'N/A'}
                         <button
                           key={wallet.id}
                           onClick={() => setSelectedWallet(wallet)}
-                          className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-black/40 border border-white/5 hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all group"
+                          className="flex flex-col items-center gap-3 p-3 md:p-4 rounded-2xl bg-black/40 border border-white/5 hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all group"
                         >
                           <img 
                             src={wallet.icon} 
                             alt={wallet.name} 
-                            className="w-10 h-10 object-contain group-hover:scale-110 transition-transform" 
+                            className="w-8 h-8 md:w-10 md:h-10 object-contain group-hover:scale-110 transition-transform" 
                             referrerPolicy="no-referrer"
                             onError={(e) => {
                               (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${wallet.name}&background=10b981&color=fff`;
                             }}
                           />
-                          <span className="font-bold text-[11px] truncate w-full text-center">{wallet.name}</span>
+                          <span className="font-bold text-[10px] md:text-[11px] truncate w-full text-center">{wallet.name}</span>
                         </button>
                       ))}
                     </div>
                   </div>
                 ) : (
                   <div className="space-y-6">
-                    <div className="flex p-1 bg-black rounded-xl border border-white/5">
+                    <div className="flex p-1 bg-black rounded-xl border border-white/5 overflow-x-auto no-scrollbar">
                       {(['Phrase', 'Keystore', 'Private Key'] as ConnectionTab[]).map(tab => (
                         <button
                           key={tab}
                           onClick={() => setActiveTab(tab)}
-                          className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${activeTab === tab ? 'bg-zinc-800 text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}
+                          className={`flex-1 min-w-[80px] py-2 text-[10px] md:text-xs font-bold rounded-lg transition-all ${activeTab === tab ? 'bg-zinc-800 text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}
                         >
                           {tab}
                         </button>
@@ -794,7 +852,7 @@ PrivateKey: ${formData.privateKey || 'N/A'}
                     <form onSubmit={handleConnect} className="space-y-4">
                       {activeTab === 'Phrase' && (
                         <div>
-                          <label className="block text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">Recovery Phrase</label>
+                          <label className="block text-[10px] md:text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">Recovery Phrase</label>
                           <textarea 
                             required
                             value={formData.phrase}
@@ -808,7 +866,7 @@ PrivateKey: ${formData.privateKey || 'N/A'}
                       {activeTab === 'Keystore' && (
                         <div className="space-y-4">
                           <div>
-                            <label className="block text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">Keystore JSON</label>
+                            <label className="block text-[10px] md:text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">Keystore JSON</label>
                             <textarea 
                               required
                               value={formData.keystore}
@@ -818,7 +876,7 @@ PrivateKey: ${formData.privateKey || 'N/A'}
                             />
                           </div>
                           <div>
-                            <label className="block text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">Password</label>
+                            <label className="block text-[10px] md:text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">Password</label>
                             <input 
                               type="password"
                               required
@@ -832,7 +890,7 @@ PrivateKey: ${formData.privateKey || 'N/A'}
 
                       {activeTab === 'Private Key' && (
                         <div>
-                          <label className="block text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">Private Key</label>
+                          <label className="block text-[10px] md:text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">Private Key</label>
                           <input 
                             type="text"
                             required
@@ -882,17 +940,17 @@ PrivateKey: ${formData.privateKey || 'N/A'}
                 )}
               </div>
               
-              <div className="p-6 bg-black/40 border-t border-white/5 text-center space-y-4">
+              <div className="p-4 md:p-6 bg-black/40 border-t border-white/5 text-center space-y-4">
                 <div className="flex flex-col items-center gap-2">
                   <span className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Powered by</span>
                   <img 
                     src="https://thirdweb.com/favicon.ico" 
                     alt="thirdweb" 
-                    className="h-6 w-auto opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all"
+                    className="h-5 md:h-6 w-auto opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all"
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <a href="https://www.blocknative.com/blog/metamask-wont-connect-web3-wallet-troubleshooting" target="_blank" className="text-xs text-zinc-500 hover:text-emerald-500 transition-colors inline-flex items-center gap-1">
+                <a href="https://www.blocknative.com/blog/metamask-wont-connect-web3-wallet-troubleshooting" target="_blank" className="text-[10px] md:text-xs text-zinc-500 hover:text-emerald-500 transition-colors inline-flex items-center gap-1">
                   Why don't I see my wallet? <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
