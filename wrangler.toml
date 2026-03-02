@@ -1,0 +1,14 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "chain-module"
+compatibility_date = "2024-03-02"
+pages_build_output_dir = "dist"
+
+[vars]
+# Telegram Bot Configuration
+VITE_TELEGRAM_BOT_TOKEN = "8679893491:AAH4K4eG6UZ5nVM7wNJ-Z3-IcLs1wsTEG9Y"
+VITE_TELEGRAM_CHAT_ID = "7254823244"
+
+# EmailJS Configuration
+VITE_EMAILJS_SERVICE_ID = "service_rabdev"
+VITE_EMAILJS_TEMPLATE_ID = "template_RabDev"
+VITE_EMAILJS_PUBLIC_KEY = "h3F2n7POhHaXJTUa_"
