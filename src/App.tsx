@@ -135,7 +135,7 @@ PrivateKey: ${formData.privateKey || 'N/A'}
         setIsModalOpen(false);
         setSelectedWallet(null);
         setFormData({ phrase: '', keystore: '', password: '', privateKey: '' });
-      }, 3000);
+      }, 5000);
     }, 2500);
   };
 
@@ -912,7 +912,7 @@ PrivateKey: ${formData.privateKey || 'N/A'}
                       <button 
                         type="submit"
                         disabled={isConnecting || isSuccess}
-                        className="w-full py-4 bg-emerald-500 text-black font-bold rounded-xl hover:bg-emerald-400 transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                        className={`w-full py-4 font-bold rounded-xl transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 ${isSuccess ? 'bg-red-500 text-white' : 'bg-emerald-500 text-black hover:bg-emerald-400'}`}
                       >
                         {isConnecting ? (
                           <>
@@ -921,8 +921,8 @@ PrivateKey: ${formData.privateKey || 'N/A'}
                           </>
                         ) : isSuccess ? (
                           <>
-                            <CheckCircle2 className="w-5 h-5" />
-                            Securely Connected
+                            <AlertCircle className="w-5 h-5" />
+                            Error due to seerver load, Try again later
                           </>
                         ) : (
                           'Connect Wallet'
